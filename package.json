@@ -1,0 +1,22 @@
+{
+  "name": "skerryhold",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A free 3D hex trading game for the browser",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://skerryhold.com",
+  "repository": { "type": "git", "url": "git+https://github.com/Keyik17/skerryhold.git" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node dev.mjs",
+    "test": "node test/rules.mjs && node test/legal.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/cabin": "^5.3.1",
+    "@fontsource/grenze-gotisch": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0"
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--HEAD-->
+<link rel="preload" href="/assets/cabin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/grenze-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/game.css?v=__V__">
+</head><body>
+<div id="lobby">
+  <nav id="rail" aria-label="Menu"><a href="/" class="mark" aria-label="Skerryhold home page"><img src="/icon.svg" alt="" width="44" height="44"></a>
+    <button data-tab="play"><img src="/a/i-play.webp" alt="" width="52" height="52">Play</button><button data-tab="rooms"><img src="/a/i-rooms.webp" alt="" width="52" height="52">Rooms</button><button data-tab="leaders"><img src="/a/i-trophy.webp" alt="" width="52" height="52">Leaders</button><button data-tab="learn"><img src="/a/i-learn.webp" alt="" width="52" height="52">Learn</button><button data-tab="more"><img src="/a/i-more.webp" alt="" width="52" height="52">More</button></nav>
+  <div id="main"><header id="bar"><button id="meB" aria-label="Change your name and character"></button><a href="/" class="logo">Skerryhold</a><p id="live"></p></header><main id="pane"></main></div>
+</div>
+<div id="load" hidden><div><h2 id="loadT">Raising the islands</h2><div class="ld"><i></i></div><p id="loadS"></p></div></div>
+<div id="stage" hidden><canvas id="c" aria-label="The islands. Tap a glowing place to choose it."></canvas>
+<div id="hud" hidden>
+  <div id="players"></div>
+  <div id="top"><button id="sayB" aria-label="Say something"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg></button><button id="logB" aria-label="What happened"><svg viewBox="0 0 24 24"><path d="M5 4h14v2.500H5zM5 10.700h14v2.500H5zM5 17.500h9V20H5z"/></svg></button><button id="menuB" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16v2.500H4zM4 11h16v2.500H4zM4 16h16v2.500H4z"/></svg></button></div>
+  <div id="says" hidden></div><div id="log" hidden></div>
+  <div id="coach" hidden></div>
+  <div id="bottom">
+    <div id="say" role="status" aria-live="polite"><span id="sayT"></span><i id="clock"></i></div>
+    <div id="deal" data-plank="deal" data-pz="20" hidden></div>
+    <div id="tidings"></div>
+    <div id="dock" data-plank="dock"><div id="goods"></div><div id="build"></div><div id="side"><button id="go" class="go"></button><button id="trade">Trade</button><button id="hint">Hint</button></div></div>
+  </div>
+  <div id="shout" aria-hidden="true"></div>
+</div></div>
+<div class="sheet" id="sheet" hidden><div class="card" id="sheetC" tabindex="-1" role="dialog" aria-modal="true"></div></div>
+<div class="sheet" id="end" hidden><div class="card wide" id="endC" tabindex="-1" role="dialog"></div></div>
+<div id="net" role="status" hidden></div>
+<script type="module" src="/assets/game.js?v=__V__"></script>
+</body></html>

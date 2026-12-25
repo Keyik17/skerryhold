@@ -1,0 +1,16 @@
+name: Something is broken
+description: Tell us what went wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes: { value: "Issues are public, so please leave out private details. You can also use the form at https://skerryhold.com/feedback/ without a GitHub account." }
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "And what did you expect?" }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Browser and device, placeholder: Chrome on Windows }
+  - type: input
+    id: mode
+    attributes: { label: Mode and turn, placeholder: "1v1 against a bot, turn 12" }

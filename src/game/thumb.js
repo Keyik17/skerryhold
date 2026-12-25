@@ -1,0 +1,7 @@
+// A flat drawing of any board, for menus and pages.
+import { topology } from './engine.js';
+const LAND = { '-1': ['#d9c7a0', '#c4ae82'], 0: ['#3f7d4a', '#2f6239'], 1: ['#c0683f', '#9c4c2a'], 2: ['#eabf4a', '#cf9f2c'], 3: ['#9cc35c', '#7fa545'], 4: ['#a3adb5', '#7f8a93'] };
+export function boardSVG(b, { numbers = false, cls = '' } = {}) {
+  const T = topology(b.map), P = (c, k) => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 6 + i * Math.PI / 3; return `${((c.x + Math.cos(a) * k) * 20).toFixed(1)},${((c.z + Math.sin(a) * k) * 20).toFixed(1)}`; }).join(' '), xs = T.v.map(v => v.x), zs = T.v.map(v => v.z), m = 9, x0 = Math.min(...xs) * 20 - m, y0 = Math.min(...zs) * 20 - m, w = Math.max(...xs) * 20 + m - x0, h = Math.max(...zs) * 20 + m - y0;
+  return `<svg class="${cls}" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" aria-hidden="true"><g fill="#f0dfb4">${T.hex.map(c => `<polygon points="${P(c, 1.22)}"/>`).join('')}</g>${T.hex.map((c, i) => { const [a, d] = LAND[b.res[i]], n = b.num[i]; return `<polygon points="${P(c, .97)}" fill="${d}"/><polygon points="${P(c, .8)}" fill="${a}"/>${numbers && n ? `<circle cx="${(c.x * 20).toFixed(1)}" cy="${(c.z * 20).toFixed(1)}" r="7.4" fill="#f7f0de"/><text x="${(c.x * 20).toFixed(1)}" y="${(c.z * 20 + 3).toFixed(1)}" font-size="9" font-weight="700" text-anchor="middle" fill="${n === 6 || n === 8 ? '#c5371f' : '#2a2620'}">${n}</text>` : ''}`; }).join('')}</svg>`;
+}
