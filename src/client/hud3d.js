@@ -46,8 +46,8 @@ export class Hud {
   sync() {
     const seen = new Set(), W = innerWidth, H = innerHeight; this.cam.right = W; this.cam.top = H; this.cam.updateProjectionMatrix(); this.H = H;
     for (const el of this.root.querySelectorAll('[data-m]')) {
-      const r = el.getBoundingClientRect(); if (!r.width) continue; const k = el.dataset.k || el.dataset.m; seen.add(k); let o = this.on.get(k); if (o && o.userData.m !== el.dataset.m) { this.s.remove(o); o = null; }
-      const x = r.left + r.width / 2, y = H - r.top - r.height / 2, z = +(el.dataset.z || 80); if (!o) { o = this.make(el.dataset.m, true); o.position.set(x, y, z); o.userData.pop = 1; this.on.set(k, o); this.s.add(o); }
+      const r = el.getBoundingClientRect(); if (!r.width) continue; const k = el.dataset.k || el.dataset.m; seen.add(k); let o = this.on.get(k), was; if (o && o.userData.m !== el.dataset.m) { this.s.remove(o); was = o; o = null; }
+      const x = r.left + r.width / 2, y = H - r.top - r.height / 2, z = +(el.dataset.z || 80); if (!o) { o = this.make(el.dataset.m, true); o.position.set(x, y, z); if (was) { o.position.copy(was.position); o.scale.copy(was.scale); o.userData.hop = was.userData.hop; o.userData.over = was.userData.over; } else o.userData.pop = 1; this.on.set(k, o); this.s.add(o); }
       const d = o.userData; d.x = x; d.y = y; d.z = z; d.size = d.card ? Math.min(r.height, r.width / CW) : Math.min(r.width, r.height) * (d.grow || 1); d.tilt = +(el.dataset.tilt || 0); const dim = el.dataset.dim === '1'; d.i.children.forEach((c, n) => { c.material = d.P ? pic(d.P, dim) : d.card ? (c.userData.c === 'edge' ? edgeM(dim) : cm(c.userData.c, dim)) : dim ? this.dim : n ? this.lit : this.mat; }); d.hot = el.dataset.hot === '1';
     }
     for (const [k, o] of this.on) if (!seen.has(k)) { this.s.remove(o); this.on.delete(k); }
