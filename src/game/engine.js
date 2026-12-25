@@ -1,8 +1,8 @@
 // Skerryhold rules. No DOM and no 3D: the page, the bots, the workers and the tests all use this file.
 export const RES = ['Wood', 'Mud', 'Barley', 'Goat', 'Stone'];
 export const COST = { trail: [1, 1, 0, 0, 0], hamlet: [1, 1, 1, 1, 0], town: [0, 0, 2, 0, 3], card: [0, 0, 1, 1, 1] };
-export const CARDS = ['Knight', 'Victory Point', 'Road Builder', 'Harvest', 'Monopoly'], DECK = [14, 5, 2, 2, 2];
-export const NAMES = { trail: 'Road', hamlet: 'Hut', town: 'Castle', card: 'Dev card' }; // what players read; the code keeps its short names
+export const CARDS = ['Knight', 'Victory Point', 'Trail Builder', 'Harvest', 'Monopoly'], DECK = [14, 5, 2, 2, 2];
+export const NAMES = { trail: 'Trail', hamlet: 'Hut', town: 'Castle', card: 'Fortune' }; // what players read; the code keeps its short names
 // four seats play to 10; one against one is longer, with a bigger hand and a storm that spares whoever is still on 2 points
 export const GOAL = 10, GOAL2 = 15, LIMIT = 7, LIMIT2 = 9, BANK = 19, PIECES = { trail: 15, hamlet: 5, town: 4 };
 export const goalFor = n => n === 2 ? GOAL2 : GOAL;
@@ -52,6 +52,14 @@ export function makeBoard(map, seed) {
   const types = shuffle([0, 1, 2, 3, 4, 5, 5, 5, 5], rnd), L = T.shore.length, off = Math.floor(rnd() * L);
   return { map, res: best.res, num: best.num, harb: types.map((t, i) => ({ e: T.shore[(off + Math.floor(i * L / 9)) % L], t })) };
 }
+// A list of rolls, drawn before a game starts. Balanced dice come from a deck of all 36 pairs, reshuffled when 12 are left,
+// and a number that just came up is a little less likely to come up again.
+export function rolls(below, count, balanced) {
+  if (!balanced) return Array.from({ length: count }, () => [1 + below(6), 1 + below(6)]);
+  const out = []; let deck = [], last = 0; const draw = () => Math.floor(below(deck.length));
+  while (out.length < count) { if (deck.length <= 12) deck = Array.from({ length: 36 }, (_, i) => [1 + i % 6, 1 + Math.floor(i / 6)]); let i = draw(); if (deck[i][0] + deck[i][1] === last && below(10) < 3) i = draw(); const [d] = deck.splice(i, 1); last = d[0] + d[1]; out.push(d); }
+  return out;
+}
 const sum = a => a[0] + a[1] + a[2] + a[3] + a[4], five = () => [0, 0, 0, 0, 0], rows = (n, f) => Array.from({ length: n }, f);
 export { sum };
 
@@ -67,7 +75,7 @@ export class Game {
     this.storm = board.res.indexOf(-1); this.cards = rows(N, five); this.fresh = five(); this.shown = rows(N, five);
     this.deck = shuffle(DECK.flatMap((n, c) => Array(n).fill(c)), rng(hash(seed, 77))); this.len = Array(N).fill(0); this.way = -1; this.guard = -1;
     this.left = rows(N, () => ({ ...PIECES })); this.pts = Array(N).fill(0); this.inc = rows(N, five); this.rate = rows(N, () => [4, 4, 4, 4, 4]);
-    this.p = Math.floor(rng(hash(seed, 5))() * N); this.first = this.p; this.tn = 0; this.rolled = false; this.played = false; this.over = false; this.free = 0; this.goal = opt.goal || goalFor(N); this.cap = N === 2 ? LIMIT2 : LIMIT; this.mercy = opt.mercy ?? N === 2;
+    this.p = Math.floor(rng(hash(seed, 5))() * N); this.first = this.p; this.tn = 0; this.rolled = false; this.played = false; this.over = false; this.free = 0; this.goal = opt.goal || goalFor(N); this.cap = opt.cap || (N === 2 ? LIMIT2 : LIMIT); this.mercy = opt.mercy ?? N === 2;
   }
   state() { const { b, T, ev, plan, entropy, script, ...s } = this; return s; }
   clone() {

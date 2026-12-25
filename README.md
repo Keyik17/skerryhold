@@ -28,12 +28,12 @@ plays hundreds of whole games and checks the rules at every step. It takes about
 | Folder | What is in it |
 | --- | --- |
 | `src/game` | Rules (`engine.js`), bots (`bots.js`), one table of players (`table.js`). No browser code, no dependencies |
-| `src/client` | The 3D board (`scene.js`, `models.js`), the cards and wooden table (`hud3d.js`), menus, sound, tutorial |
+| `src/client` | The 3D board (`scene.js`, `models.js`), the goods and wooden table (`hud3d.js`), menus, sound, tutorial |
 | `site` | The website |
 | `public` | Pictures and icons |
 | `test` | The checks |
 
-A few names in the code are older than the ones on screen: `trail` is a Road, `hamlet` a Hut, `town` a Castle, `warden` a Knight, `blaze` Road Builder, `windfall` Harvest and `levy` Monopoly.
+A few names in the code are older than the ones on screen: `hamlet` is a Hut, `town` a Castle, `warden` a Knight, `blaze` Trail Builder, `windfall` Harvest and `levy` Monopoly.
 
 ## What is not here
 

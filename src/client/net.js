@@ -7,7 +7,7 @@ export class Line {
   open() {
     if (this.dead) return; const ws = this.ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/${this.code}`); let got = false;
     ws.onopen = () => { ws.send(JSON.stringify({ t: 'hello', key: this.k, name: this.name, a: this.a })); };
-    ws.onmessage = e => { const m = JSON.parse(e.data); if (!got) { got = true; this.tries = 0; this.on.state(''); } if (m.t === 'pong') return; if (['room', 'say', 'clock', 'kicked', 'moved'].includes(m.t)) return this.on.now(m); if (m.t === 'snap') this.q = []; this.q.push(m); this.pump(); };
+    ws.onmessage = e => { const m = JSON.parse(e.data); if (!got) { got = true; this.tries = 0; this.on.state(''); } if (m.t === 'pong') return; if (['room', 'say', 'chat', 'past', 'hush', 'rank', 'clock', 'kicked', 'moved'].includes(m.t)) return this.on.now(m); if (m.t === 'snap') this.q = []; this.q.push(m); this.pump(); };
     ws.onclose = e => { if (this.dead || ws !== this.ws) return; if (!got && !this.ever && this.tries > 1) { this.close(); return this.on.state('gone'); } if (got) this.ever = true; this.on.state('lost'); this.tries++; this.tm = setTimeout(() => this.open(), Math.min(8000, 500 * 2 ** Math.min(4, this.tries))); };
   }
   async pump() { if (this.busy) return; this.busy = true; while (this.q.length && !this.dead) { try { await this.on.play(this.q.shift(), this.q.length); } catch (e) { console.error(e); } } this.busy = false; }

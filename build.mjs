@@ -10,7 +10,9 @@ async function run() {
   for (const w of [400, 600, 700]) copyFileSync(`node_modules/@fontsource/cabin/files/cabin-latin-${w}-normal.woff2`, `${out}/cabin-${w}.woff2`); copyFileSync('node_modules/@fontsource/grenze-gotisch/files/grenze-gotisch-latin-700-normal.woff2', `${out}/grenze-700.woff2`);
   if (existsSync('public')) cpSync('public', 'dist', { recursive: true });
   const v = createHash('sha256').update(readFileSync(out + '/game.js')).update(readFileSync(out + '/game.css')).update(readFileSync(out + '/site.css')).update(readFileSync(out + '/worker.js')).update(readFileSync(out + '/site.js')).digest('hex').slice(0, 10), { pages } = await import('./site/pages.mjs?' + Date.now());
-  for (const [file, text] of Object.entries(pages(readFileSync('src/client/index.html', 'utf8')))) { const p = 'dist/' + file; mkdirSync(p.replace(/\/[^/]*$/, ''), { recursive: true }); writeFileSync(p, text.replaceAll('__V__', v)); }
+  // a picture's address changes when the picture does, so nobody is shown an old one from their cache
+  const seen = {}, stamp = t => t.replace(/(\/(?:a|img)\/[\w-]+\.webp|\/og\.jpg)(?=["' )])/g, u => u + (seen[u] ??= existsSync('public' + u) ? '?v=' + createHash('sha256').update(readFileSync('public' + u)).digest('hex').slice(0, 8) : (console.error('missing picture', u), '')));
+  for (const [file, text] of Object.entries(pages(readFileSync('src/client/index.html', 'utf8')))) { const p = 'dist/' + file; mkdirSync(p.replace(/\/[^/]*$/, ''), { recursive: true }); writeFileSync(p, file.endsWith('.html') ? stamp(text.replaceAll('__V__', v)) : text.replaceAll('__V__', v)); }
   console.log('built', v, Math.round(readFileSync(out + '/game.js').length / 1024) + ' KB');
 }
 await run(); if (process.argv.includes('--watch')) { let t; for (const d of ['src', 'site']) watch(d, { recursive: true }, () => { clearTimeout(t); t = setTimeout(() => run().catch(e => console.error(e.message)), 200); }); }

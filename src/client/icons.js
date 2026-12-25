@@ -13,7 +13,7 @@ const DRAW = [
 ];
 const memo = {};
 export function icon(r) { if (memo[r]) return memo[r]; const [c, g] = cv(192); g.scale(2, 2); DRAW[r](g); return memo[r] = c; }
-const urls = {}; export const iconURL = r => urls[r] ??= icon(r).toDataURL();
+export const iconURL = r => `/a/q-${r}-1-s.webp`;
 export function stone(n, pips) { // a pale carved disc
   const [c, g] = cv(256), hot = pips === 5; g.fillStyle = '#e9e2d0'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 900; i++) { g.fillStyle = i % 2 ? '#00000009' : '#ffffff22'; g.beginPath(); g.arc(Math.random() * 256, Math.random() * 256, Math.random() * 4, 0, 7); g.fill(); }
   g.strokeStyle = hot ? '#b9321f' : '#5a5548'; g.lineWidth = 7; g.beginPath(); g.arc(128, 128, 109, 0, 7); g.stroke(); g.fillStyle = hot ? '#b9321f' : '#26241f'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 132px Cabin, "Gill Sans", sans-serif'; g.fillText(n, 128, 116); for (let i = 0; i < pips; i++) { g.beginPath(); g.arc(128 + (i - (pips - 1) / 2) * 21, 200, 7.5, 0, 7); g.fill(); } return c;

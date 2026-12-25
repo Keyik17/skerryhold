@@ -8,15 +8,15 @@
 </head><body>
 <div id="lobby">
   <nav id="rail" aria-label="Menu"><a href="/" class="mark" aria-label="Skerryhold home page"><img src="/icon.svg" alt="" width="44" height="44"></a>
-    <button data-tab="play"><img src="/a/i-play.webp" alt="" width="52" height="52">Play</button><button data-tab="rooms"><img src="/a/i-rooms.webp" alt="" width="52" height="52">Rooms</button><button data-tab="leaders"><img src="/a/i-trophy.webp" alt="" width="52" height="52">Leaders</button><button data-tab="learn"><img src="/a/i-learn.webp" alt="" width="52" height="52">Learn</button><button data-tab="more"><img src="/a/i-more.webp" alt="" width="52" height="52">More</button></nav>
+    <button data-tab="play"><span class="ic"><img src="/a/n-play-a.webp" alt="" width="60" height="60"><img src="/a/n-play-b.webp" alt="" width="60" height="60"></span>Play</button><button data-tab="rooms"><span class="ic"><img src="/a/n-rooms-a.webp" alt="" width="60" height="60"><img src="/a/n-rooms-b.webp" alt="" width="60" height="60"></span>Rooms</button><button data-tab="leaders"><span class="ic"><img src="/a/n-trophy-a.webp" alt="" width="60" height="60"><img src="/a/n-trophy-b.webp" alt="" width="60" height="60"></span>Leaders</button><button data-tab="learn"><span class="ic"><img src="/a/n-learn-a.webp" alt="" width="60" height="60"><img src="/a/n-learn-b.webp" alt="" width="60" height="60"></span>Learn</button><button data-tab="more"><span class="ic"><img src="/a/n-more-a.webp" alt="" width="60" height="60"><img src="/a/n-more-b.webp" alt="" width="60" height="60"></span>More</button></nav>
   <div id="main"><header id="bar"><button id="meB" aria-label="Change your name and character"></button><a href="/" class="logo">Skerryhold</a><p id="live"></p></header><main id="pane"></main></div>
 </div>
 <div id="load" hidden><div><h2 id="loadT">Raising the islands</h2><div class="ld"><i></i></div><p id="loadS"></p></div></div>
 <div id="stage" hidden><canvas id="c" aria-label="The islands. Tap a glowing place to choose it."></canvas>
 <div id="hud" hidden>
   <div id="players"></div>
-  <div id="top"><button id="sayB" aria-label="Say something"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg></button><button id="logB" aria-label="What happened"><svg viewBox="0 0 24 24"><path d="M5 4h14v2.500H5zM5 10.700h14v2.500H5zM5 17.500h9V20H5z"/></svg></button><button id="menuB" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16v2.500H4zM4 11h16v2.500H4zM4 16h16v2.500H4z"/></svg></button></div>
-  <div id="says" hidden></div><div id="log" hidden></div>
+  <div id="top"><button id="logB" aria-label="Chat and game log"><img src="/a/i-chat-s.webp" alt="" width="34" height="34"><b hidden></b></button><button id="menuB" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16v2.500H4zM4 11h16v2.500H4zM4 16h16v2.500H4z"/></svg></button></div>
+  <section id="log" aria-label="Chat and game log" hidden><div id="bank"></div><div id="feed" role="log"></div><div id="says" hidden></div><form id="chatF"><button type="button" id="sayB" aria-label="Quick phrases"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg></button><input type="text" id="chatI" maxlength="140" autocomplete="off" aria-label="Message" placeholder="Say something"><button class="go" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3 4l19 8-19 8 3-8zM6 12h8"/></svg></button></form></section>
   <div id="coach" hidden></div>
   <div id="bottom">
     <div id="say" role="status" aria-live="polite"><span id="sayT"></span><i id="clock"></i></div>
